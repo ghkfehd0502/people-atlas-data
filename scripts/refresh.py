@@ -75,7 +75,7 @@ def update_us(snapshot, work):
     US = snapshot["us"]
     year = int(US["year"][-4:])
     target = next((n for n in range(date.today().year - 1, year, -1)
-                   if available(summary_file(n, "b05006")) and available(pums_state(n, "il"))), None)
+                   if available(pums_state(n, "il")) and available(summary_file(n, "b05006"))), None)
     if target is None:
         return None
     baseline = json.loads((ROOT / "acs-2024-variables.json").read_text())
